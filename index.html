@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظام حجز مواعيد مناقشة المشاريع النهائية">
+  <title>نظام حجز مواعيد المناقشة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">▦</div>
+    <div><h1>مناقشة المشاريع النهائية</h1><p>نظام حجز مواعيد مناقشة المشاريع</p></div>
+    <span class="top-tag">جامعة الأقصى</span>
+  </header>
+  <main class="container">
+    <nav class="steps" aria-label="مراحل الحجز">
+      <div class="step active" data-step="1"><b>1</b><span>المساق</span></div>
+      <div class="step" data-step="2"><b>2</b><span>المحاضر</span></div>
+      <div class="step" data-step="3"><b>3</b><span>اليوم</span></div>
+      <div class="step" data-step="4"><b>4</b><span>الموعد</span></div>
+    </nav>
+
+    <section class="panel stage active" id="stage-1">
+      <div class="section-heading"><div><span class="eyebrow">المرحلة الأولى</span><h2>اختر المساق</h2><p>اختر المساق الذي ترغب بمناقشة مشروعك فيه.</p></div><span class="counter">01 / 04</span></div>
+      <div class="cards" id="courses-list"></div>
+    </section>
+
+    <section class="panel stage" id="stage-2">
+      <div class="section-heading"><div><span class="eyebrow">المرحلة الثانية</span><h2>اختر المحاضر</h2><p id="selected-course-label"></p></div><span class="counter">02 / 04</span></div>
+      <div class="cards" id="lecturers-list"></div>
+      <button class="back-btn" data-back="1">← العودة إلى المساقات</button>
+    </section>
+
+    <section class="panel stage" id="stage-3">
+      <div class="section-heading"><div><span class="eyebrow">المرحلة الثالثة</span><h2>اختر يوم المناقشة</h2><p id="selected-lecturer-label"></p></div><span class="counter">03 / 04</span></div>
+      <div class="cards day-cards" id="days-list"></div>
+      <button class="back-btn" data-back="2">← العودة إلى المحاضرين</button>
+    </section>
+
+    <section class="panel stage" id="stage-4">
+      <div class="section-heading"><div><span class="eyebrow">المرحلة الرابعة</span><h2>اختر موعد المناقشة</h2><p id="selected-day-label"></p></div><span class="counter">04 / 04</span></div>
+      <div class="booking-layout">
+        <div class="slots-area">
+          <div class="legend"><span><i class="dot available"></i> متاح</span><span><i class="dot booked"></i> محجوز</span><span><i class="dot break"></i> استراحة</span></div>
+          <div id="slots-list" class="slots-grid"></div>
+        </div>
+        <aside class="form-card">
+          <div id="form-placeholder" class="placeholder"><div class="clock">◷</div><h3>اختر فترة متاحة</h3><p>سيظهر نموذج تسجيل بيانات الطالب هنا بعد اختيار الفترة.</p></div>
+          <form id="booking-form" class="hidden" novalidate>
+            <h3>بيانات الطالب</h3>
+            <div class="chosen-slot" id="chosen-slot"></div>
+            <label for="student-name">الاسم الكامل</label>
+            <input id="student-name" name="studentName" type="text" required minlength="3" maxlength="100" pattern="[ء-يA-Za-z]+([ ء-يA-Za-z]+)*" autocomplete="name" placeholder="أحمد محمد علي">
+            <small class="error" id="name-error"></small>
+            <label for="student-id">الرقم الجامعي</label>
+            <input id="student-id" name="studentId" type="text" required inputmode="numeric" maxlength="8" minlength="8" pattern="[0-9]{8}" placeholder="20260001">
+            <small class="error" id="id-error"></small>
+            <label for="student-email">البريد الإلكتروني</label>
+            <input id="student-email" name="email" type="email" required maxlength="100" placeholder="student@example.com">
+            <small class="error" id="email-error"></small>
+            <label for="project-title">عنوان المشروع</label>
+            <input id="project-title" name="projectTitle" type="text" required minlength="5" maxlength="100" placeholder="نظام إدارة المكتبة">
+            <small class="error" id="title-error"></small>
+            <button class="primary-btn" type="submit">تأكيد الحجز</button>
+            <p id="form-message" class="form-message" role="status"></p>
+          </form>
+        </aside>
+      </div>
+      <button class="back-btn" data-back="3">← العودة إلى الأيام</button>
+    </section>
+
+    <section class="panel records-panel">
+      <div class="section-heading compact"><div><span class="eyebrow">إدارة الحجوزات</span><h2>الحجوزات المسجلة على هذا الجهاز</h2></div><span class="record-count" id="record-count">0 حجز</span></div>
+      <div id="bookings-list" class="bookings-list"><p class="muted">لا توجد حجوزات مسجلة حتى الآن.</p></div>
+    </section>
+    <footer>نموذج تعليمي تجريبي — يتم حفظ الحجوزات محلياً في المتصفح باستخدام localStorage.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
